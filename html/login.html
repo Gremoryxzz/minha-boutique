@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — Minha Boutique & Kids</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/auth.css">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+</head>
+<body>
+<div class="auth-page">
+
+  <!-- Banner lateral -->
+  <div class="auth-banner">
+    <div class="auth-banner__content">
+      <div class="auth-banner__logo logo">
+        <span class="logo__main">Minha Boutique</span>
+        <span class="logo__sub">&amp; Kids</span>
+      </div>
+      <h2 class="auth-banner__title">Moda que <em>transforma</em><br>o seu dia</h2>
+      <p class="auth-banner__desc">Acesse sua conta e aproveite promoções exclusivas,<br>acompanhe seus pedidos e muito mais.</p>
+    </div>
+  </div>
+
+  <!-- Formulário -->
+  <div class="auth-form-wrap">
+    <div class="auth-card">
+
+      <!-- Logo mobile -->
+      <div class="auth-logo-mobile">
+        <a href="index.html" class="logo">
+          <span class="logo__main">Minha Boutique</span>
+          <span class="logo__sub">&amp; Kids</span>
+        </a>
+      </div>
+
+      <!-- Tabs -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabLogin" onclick="switchTab('login')">Entrar</button>
+        <button class="auth-tab" id="tabCadastro" onclick="switchTab('cadastro')">Criar conta</button>
+      </div>
+
+      <!-- ===== LOGIN ===== -->
+      <div id="panelLogin">
+        <div class="auth-card__header">
+          <h1 class="auth-card__title">Bem-vinda de volta</h1>
+          <p class="auth-card__subtitle">Entre na sua conta para continuar</p>
+        </div>
+
+        <div id="loginError" class="auth-error-msg"></div>
+
+        <form class="auth-form" id="loginForm" novalidate>
+          <div class="form-group">
+            <label class="form-label">E-mail</label>
+            <input type="email" class="form-input" id="inputEmail" placeholder="seu@email.com" autocomplete="email" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Senha</label>
+            <div class="input-with-toggle">
+              <input type="password" class="form-input" id="inputSenha" placeholder="Sua senha" autocomplete="current-password" required>
+              <button type="button" class="input-toggle-btn" id="toggleSenha" aria-label="Mostrar senha">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="auth-remember">
+            <label><input type="checkbox" id="lembrarLogin"> Lembrar meu acesso</label>
+            <a href="#" class="auth-link" onclick="alert('Em breve: recuperação por e-mail')">Esqueci a senha</a>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full btn-lg" id="btnLogin">Entrar</button>
+        </form>
+
+        <div class="auth-divider" style="margin-top:var(--space-5)">ou</div>
+        <a href="https://wa.me/5521966179458?text=Olá! Preciso de ajuda com minha conta." target="_blank" rel="noopener" class="btn btn-ghost btn-full" style="margin-top:var(--space-3)">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width:18px;height:18px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm.029 18.88a7.04 7.04 0 0 1-3.365-.854L5 19.098l1.09-3.577a7.044 7.044 0 1 1 5.939 3.36z"/></svg>
+          Falar no WhatsApp
+        </a>
+      </div>
+
+      <!-- ===== CADASTRO ===== -->
+      <div id="panelCadastro" style="display:none">
+        <div class="auth-card__header">
+          <h1 class="auth-card__title">Criar conta</h1>
+          <p class="auth-card__subtitle">Cadastre-se grátis e aproveite</p>
+        </div>
+
+        <div id="registerError" class="auth-error-msg"></div>
+
+        <form class="auth-form" id="registerForm" novalidate>
+          <div class="form-row form-row--2">
+            <div class="form-group">
+              <label class="form-label">Nome <span class="required">*</span></label>
+              <input type="text" class="form-input" id="inputNome" placeholder="Seu nome" autocomplete="given-name">
+              <span class="form-error" id="erroNome"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Sobrenome <span class="required">*</span></label>
+              <input type="text" class="form-input" id="inputSobrenome" placeholder="Sobrenome" autocomplete="family-name">
+              <span class="form-error" id="erroSobrenome"></span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">E-mail <span class="required">*</span></label>
+            <input type="email" class="form-input" id="inputEmailReg" placeholder="seu@email.com" autocomplete="email">
+            <span class="form-error" id="erroEmail"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Telefone / WhatsApp <span class="required">*</span></label>
+            <input type="tel" class="form-input" id="inputTelefone" placeholder="(21) 99999-9999" autocomplete="tel">
+            <span class="form-error" id="erroTelefone"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Senha <span class="required">*</span></label>
+            <div class="input-with-toggle">
+              <input type="password" class="form-input" id="inputSenhaReg" placeholder="Mínimo 6 caracteres">
+              <button type="button" class="input-toggle-btn" id="toggleSenhaReg" aria-label="Mostrar senha">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <div class="password-strength" style="margin-top:var(--space-2)">
+              <div class="password-strength__bar" id="strengthBar"></div>
+            </div>
+            <span class="password-strength__label" id="strengthLabel"></span>
+            <span class="form-error" id="erroSenha"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Confirmar senha <span class="required">*</span></label>
+            <div class="input-with-toggle">
+              <input type="password" class="form-input" id="inputConfirm" placeholder="Repita a senha">
+              <button type="button" class="input-toggle-btn" id="toggleConfirm" aria-label="Mostrar senha">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <span class="form-error" id="erroConfirm"></span>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full btn-lg" id="btnRegister">Criar Conta</button>
+        </form>
+      </div>
+
+      <p style="text-align:center;margin-top:var(--space-5)">
+        <a href="index.html" style="font-size:var(--text-sm);color:var(--cinza-texto)">← Voltar para a loja</a>
+      </p>
+
+    </div>
+  </div>
+</div>
+
+<script src="../javascript/app.js"></script>
+<script src="../javascript/auth.js"></script>
+<script>
+function switchTab(tab) {
+  document.getElementById('panelLogin').style.display    = tab === 'login'    ? '' : 'none';
+  document.getElementById('panelCadastro').style.display = tab === 'cadastro' ? '' : 'none';
+  document.getElementById('tabLogin').classList.toggle('active',   tab === 'login');
+  document.getElementById('tabCadastro').classList.toggle('active', tab === 'cadastro');
+}
+// Abrir aba correta se vier de link externo
+if (window.location.hash === '#cadastro') switchTab('cadastro');
+</script>
+</body>
+</html>

@@ -1,0 +1,323 @@
+/* ============================================================
+   auth.css — Páginas de login e cadastro
+   ============================================================ */
+
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr;
+  background: var(--off-white);
+}
+
+@media (min-width: 1024px) {
+  .auth-page {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Painel decorativo */
+.auth-banner {
+  display: none;
+  background: linear-gradient(160deg, var(--rosa-antigo) 0%, var(--rosa-escuro) 60%, #7a3d4a 100%);
+  position: relative;
+  overflow: hidden;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-16);
+}
+
+@media (min-width: 1024px) {
+  .auth-banner { display: flex; }
+}
+
+.auth-banner__content {
+  position: relative;
+  z-index: 1;
+  color: var(--branco);
+  text-align: center;
+}
+
+.auth-banner__logo .logo__main {
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  color: var(--branco);
+}
+
+.auth-banner__logo .logo__sub {
+  color: rgba(255,255,255,0.7);
+}
+
+.auth-banner__title {
+  font-family: var(--font-display);
+  font-size: var(--text-4xl);
+  font-weight: 400;
+  line-height: 1.2;
+  margin-top: var(--space-10);
+  margin-bottom: var(--space-5);
+}
+
+.auth-banner__title em {
+  font-style: italic;
+  opacity: 0.85;
+}
+
+.auth-banner__desc {
+  color: rgba(255,255,255,0.75);
+  font-size: var(--text-lg);
+  line-height: 1.7;
+}
+
+/* Círculos decorativos */
+.auth-banner::before,
+.auth-banner::after {
+  content: '';
+  position: absolute;
+  border-radius: var(--radius-full);
+  background: rgba(255,255,255,0.06);
+}
+
+.auth-banner::before {
+  width: 500px;
+  height: 500px;
+  top: -200px;
+  right: -200px;
+}
+
+.auth-banner::after {
+  width: 300px;
+  height: 300px;
+  bottom: -100px;
+  left: -100px;
+}
+
+/* Formulário de autenticação */
+.auth-form-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8) var(--space-6);
+  min-height: 100vh;
+}
+
+@media (min-width: 1024px) {
+  .auth-form-wrap { min-height: auto; }
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+}
+
+.auth-card__header {
+  text-align: center;
+  margin-bottom: var(--space-8);
+}
+
+/* Logo mobile */
+.auth-logo-mobile {
+  display: flex;
+  justify-content: center;
+  margin-bottom: var(--space-8);
+}
+
+@media (min-width: 1024px) {
+  .auth-logo-mobile { display: none; }
+}
+
+.auth-card__title {
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-weight: 400;
+  margin-bottom: var(--space-2);
+}
+
+.auth-card__subtitle {
+  color: var(--cinza-texto);
+  font-size: var(--text-base);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+/* Opção "lembrar" */
+.auth-remember {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--text-sm);
+}
+
+.auth-remember label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  cursor: pointer;
+  color: var(--preto-soft);
+}
+
+.auth-remember input[type="checkbox"] {
+  accent-color: var(--rosa-antigo);
+  width: 16px;
+  height: 16px;
+}
+
+.auth-link {
+  color: var(--rosa-antigo);
+  font-weight: 500;
+  transition: color var(--transition-fast);
+}
+
+.auth-link:hover {
+  color: var(--rosa-escuro);
+}
+
+/* Divisor */
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--cinza-texto);
+  font-size: var(--text-xs);
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--cinza-medio);
+}
+
+/* Alternativa */
+.auth-alt {
+  text-align: center;
+  font-size: var(--text-sm);
+  color: var(--cinza-texto);
+  margin-top: var(--space-4);
+}
+
+/* Mensagem de erro global */
+.auth-error-msg {
+  background: #FFEBEE;
+  color: #C62828;
+  border: 1px solid #EF9A9A;
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-sm);
+  display: none;
+}
+
+.auth-error-msg.visible {
+  display: block;
+}
+
+/* Força da senha */
+.password-strength {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--cinza-medio);
+  overflow: hidden;
+  margin-top: var(--space-1);
+}
+
+.password-strength__bar {
+  height: 100%;
+  border-radius: 2px;
+  width: 0;
+  transition: width var(--transition-base), background var(--transition-base);
+}
+
+.password-strength__label {
+  font-size: var(--text-xs);
+  margin-top: var(--space-1);
+}
+
+/* Mostrar/ocultar senha */
+.input-with-toggle {
+  position: relative;
+}
+
+.input-with-toggle .form-input {
+  padding-right: var(--space-10);
+}
+
+.input-toggle-btn {
+  position: absolute;
+  right: var(--space-3);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--cinza-texto);
+  transition: color var(--transition-fast);
+}
+
+.input-toggle-btn:hover {
+  color: var(--rosa-antigo);
+}
+
+.input-toggle-btn svg {
+  width: 18px;
+  height: 18px;
+}
+/* ============================================================
+   Tabs de Login / Cadastro
+   ============================================================ */
+
+.auth-tabs {
+  display: flex;
+  border-bottom: 2px solid var(--cinza-medio);
+  margin-bottom: var(--space-6);
+  margin-top: var(--space-2);
+}
+
+.auth-tab {
+  flex: 1;
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-base);
+  font-weight: 500;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  cursor: pointer;
+  color: var(--cinza-texto);
+  transition: all .2s;
+}
+
+.auth-tab:hover {
+  color: var(--rosa-antigo);
+}
+
+.auth-tab.active {
+  color: var(--rosa-antigo);
+  border-bottom-color: var(--rosa-antigo);
+  font-weight: 600;
+}
+
+/* form-row dentro do auth */
+.auth-card .form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+@media (min-width: 480px) {
+  .auth-card .form-row--2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.form-error {
+  display: block;
+  font-size: var(--text-xs);
+  color: #C62828;
+  margin-top: var(--space-1);
+  min-height: 16px;
+}
+
+.required {
+  color: var(--rosa-escuro);
+}
